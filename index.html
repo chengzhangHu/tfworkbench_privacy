@@ -161,6 +161,9 @@ tr:last-child td { border-bottom: 0; }
 .sponsor-body em { display: none; }
 .sponsor-disclaimer { margin: 4px 2px 0; color: #94a3b8; font-size: 10px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+.inline-check { display: flex; align-items: center; gap: 6px; min-height: 32px; font-size: 12px; color: var(--muted); cursor: pointer; }
+.inline-check input { accent-color: var(--brand); }
+
 .switch-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .switch-row:last-child { border-bottom: 0; }
 .switch-row .switch-text { flex: 1; }
@@ -175,6 +178,10 @@ tr:last-child td { border-bottom: 0; }
 }
 .switch input:checked + span { background: var(--brand); }
 .switch input:checked + span::after { transform: translateX(18px); }
+.switch input:disabled + span { background: #e2e8f0; cursor: not-allowed; }
+.switch input:disabled + span::after { background: #fff; box-shadow: none; }
+.switch-row.is-disabled .switch-text strong { color: #94a3b8; }
+.switch-row.is-disabled .switch-text small { color: #b0b8c4; }
 
 .privacy { white-space: pre-line; color: var(--muted); font-size: 11px; line-height: 1.7; }
 
@@ -198,6 +205,12 @@ tr:last-child td { border-bottom: 0; }
 }
 .modal h3 { margin: 0 0 8px; font-size: 15px; }
 .modal p { color: var(--muted); margin: 0; font-size: 12px; line-height: 1.7; }
+.modal-content { width: min(100%, 640px); max-height: min(80vh, 620px); display: flex; flex-direction: column; padding: 16px; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.modal-head h3 { margin: 0; }
+.modal-close { width: 28px; height: 28px; background: var(--line); color: var(--ink); font-size: 12px; }
+.modal-body { overflow-y: auto; margin-top: 10px; }
+.modal-body .manage-box { margin-top: 0; border-top: 0; padding-top: 0; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
 
 .ft-toast {
@@ -231,11 +244,14 @@ body.popup-mode .sponsor-slot { padding: 6px 8px 8px; }
 
 .document-paper { position: relative; overflow: hidden; background: #fff; padding: 22px; min-height: 360px; color: #111827; }
 .document-paper > :not(.doc-watermark) { position: relative; z-index: 1; }
-.doc-watermark { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 0; }
+.doc-watermark { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 5; }
 .doc-watermark::after {
-  content: attr(data-text); color: rgba(15,23,42,.07); font-size: 44px; font-weight: 800;
-  transform: rotate(-30deg); white-space: nowrap; letter-spacing: 2px;
+  content: attr(data-text); color: rgba(15,23,42,var(--wm-opacity,.08)); font-size: var(--wm-size,44px);
+  font-weight: 800; transform: rotate(var(--wm-angle,-30deg)); white-space: nowrap; letter-spacing: 2px;
 }
+.doc-watermark[data-style="light"] { --wm-opacity: .04; --wm-size: 34px; --wm-angle: -30deg; }
+.doc-watermark[data-style="normal"] { --wm-opacity: .08; --wm-size: 44px; --wm-angle: -30deg; }
+.doc-watermark[data-style="strong"] { --wm-opacity: .14; --wm-size: 56px; --wm-angle: -45deg; }
 .document-paper .doc-head { display: flex; justify-content: space-between; gap: 16px; border-bottom: 2px solid #111827; padding-bottom: 12px; }
 .document-paper h1 { margin: 0; font-size: 20px; }
 .document-paper p { margin: 3px 0; color: #374151; }
@@ -249,7 +265,8 @@ body.popup-mode .sponsor-slot { padding: 6px 8px 8px; }
 .document-paper .doc-sign { display: flex; justify-content: space-between; margin-top: 48px; color: #6b7280; }
 
 @media print {
-  .doc-watermark { position: fixed; }
+  .document-paper { overflow: visible !important; }
+  .doc-watermark { position: fixed; z-index: 9999; }
   body, body.popup-mode { width: auto; max-height: none; overflow: visible; padding: 0; background: #fff; }
   .topbar, .tabs, .sponsor-slot, .ft-toast, .modal-overlay,
   #ledger-form, #ledger-filter, #doc-form-card, .btn { display: none !important; }
@@ -295,8 +312,8 @@ body.popup-mode .sponsor-slot { padding: 6px 8px 8px; }
       <p>开启后，扩展仅在本机按天记录功能使用次数（如新增台账、生成单据），不联网、不上传、无用户标识与设备信息。您可以在设置中导出该统计 JSON，自愿反馈给开发者用于改进产品；关闭后立即停止记录，已记录数据可随时通过导出或清除浏览器数据删除。</p>
     </div>
     <div class="card">
-      <h2>6. 可选云备份（默认关闭）</h2>
-      <p>云备份是可选的付费增值预留功能，不强制开启。只有您主动开启开关、点击「手动云备份」并再次确认后，才会上传一次台账与模板；不开启、不点击、不确认均不会上传，失败不重试。未配置备份服务时不会发起任何云备份请求。</p>
+      <h2>6. 可选云备份（付费增值预留，当前未开放）</h2>
+      <p>云备份是付费增值预留功能，当前未开放，开关不可操作，不会产生任何上传。Pro 版本上线后才会开放；在此之前，您的业务数据始终仅保存在本地浏览器。</p>
     </div>
     <div class="card">
       <h2>7. 权限说明</h2>
