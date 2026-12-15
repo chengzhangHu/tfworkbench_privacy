@@ -26,7 +26,7 @@ body {
   font: 13px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
-.app { display: flex; flex-direction: column; min-height: 100vh; padding-bottom: 132px; }
+.app { display: flex; flex-direction: column; min-height: 100vh; padding-bottom: 104px; }
 
 .topbar {
   display: flex; align-items: center; justify-content: space-between;
@@ -70,6 +70,12 @@ main { padding: 12px; }
   padding: 12px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(15,23,42,.03);
 }
 .card h2, .card h3 { margin: 0 0 8px; font-size: 14px; }
+details.card > summary {
+  cursor: pointer; font-weight: 600; font-size: 14px; margin-bottom: 8px; list-style: none; user-select: none;
+}
+details.card > summary::-webkit-details-marker { display: none; }
+details.card > summary::before { content: '▸'; color: var(--brand); margin-right: 6px; }
+details.card[open] > summary::before { content: '▾'; }
 .card p { margin: 4px 0; color: var(--muted); }
 .section-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .section-title h2 { margin: 0; font-size: 14px; }
@@ -135,24 +141,25 @@ tr:last-child td { border-bottom: 0; }
 
 .sponsor-slot {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-  padding: 8px 12px 10px; background: rgba(255,255,255,.96);
+  max-height: 96px; overflow: hidden;
+  padding: 6px 12px 8px; background: rgba(255,255,255,.96);
   border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(15,23,42,.06);
 }
 .sponsor-card {
-  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
-  border: 1px solid var(--brand); border-radius: 10px; padding: 8px; cursor: pointer; background: #f8fafc;
+  display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
+  border: 1px solid var(--brand); border-radius: 9px; padding: 6px; cursor: pointer; background: #f8fafc;
 }
 .sponsor-card:hover { filter: brightness(.98); }
 .sponsor-logo {
-  flex: 0 0 34px; width: 34px; height: 34px; border-radius: 8px;
-  display: grid; place-items: center; background: #dbeafe; color: var(--brand-dark); font-weight: 800; overflow: hidden;
+  flex: 0 0 26px; width: 26px; height: 26px; border-radius: 7px;
+  display: grid; place-items: center; background: #dbeafe; color: var(--brand-dark); font-weight: 800; font-size: 11px; overflow: hidden;
 }
 .sponsor-logo img { width: 100%; height: 100%; object-fit: cover; }
 .sponsor-body { min-width: 0; flex: 1; }
-.sponsor-body strong { display: block; font-size: 12px; }
-.sponsor-body small { display: block; color: var(--muted); font-size: 11px; }
-.sponsor-body em { display: block; color: #94a3b8; font-size: 10px; font-style: normal; margin-top: 2px; }
-.sponsor-disclaimer { margin: 6px 2px 0; color: #94a3b8; font-size: 10px; line-height: 1.4; }
+.sponsor-body strong { display: block; font-size: 12px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sponsor-body small { display: block; color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sponsor-body em { display: none; }
+.sponsor-disclaimer { margin: 4px 2px 0; color: #94a3b8; font-size: 10px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .switch-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .switch-row:last-child { border-bottom: 0; }
@@ -194,7 +201,7 @@ tr:last-child td { border-bottom: 0; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
 
 .ft-toast {
-  position: fixed; left: 50%; bottom: 148px; transform: translate(-50%, 12px);
+  position: fixed; left: 50%; bottom: 112px; transform: translate(-50%, 12px);
   z-index: 200; max-width: calc(100% - 32px); padding: 9px 14px; border-radius: 8px;
   background: rgba(15,23,42,.92); color: #fff; font-size: 12px;
   opacity: 0; pointer-events: none; transition: .2s;
@@ -206,7 +213,7 @@ tr:last-child td { border-bottom: 0; }
   .field.wide { grid-column: auto; }
 }
 
-body.popup-mode { width: 420px; max-height: 600px; overflow-y: auto; padding-bottom: 148px; }
+body.popup-mode { width: 420px; max-height: 600px; overflow-y: auto; padding-bottom: 104px; }
 body.popup-mode .topbar { padding: 10px 12px 8px; }
 body.popup-mode .brand small { display: none; }
 body.popup-mode .tabs { position: sticky; top: 0; z-index: 10; padding: 4px 8px 0; }
@@ -222,7 +229,13 @@ body.popup-mode .sponsor-slot { padding: 6px 8px 8px; }
 .manage-box summary { cursor: pointer; color: var(--brand); font-weight: 600; font-size: 12px; }
 .manage-box table { font-size: 11px; }
 
-.document-paper { background: #fff; padding: 22px; min-height: 360px; color: #111827; }
+.document-paper { position: relative; overflow: hidden; background: #fff; padding: 22px; min-height: 360px; color: #111827; }
+.document-paper > :not(.doc-watermark) { position: relative; z-index: 1; }
+.doc-watermark { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 0; }
+.doc-watermark::after {
+  content: attr(data-text); color: rgba(15,23,42,.07); font-size: 44px; font-weight: 800;
+  transform: rotate(-30deg); white-space: nowrap; letter-spacing: 2px;
+}
 .document-paper .doc-head { display: flex; justify-content: space-between; gap: 16px; border-bottom: 2px solid #111827; padding-bottom: 12px; }
 .document-paper h1 { margin: 0; font-size: 20px; }
 .document-paper p { margin: 3px 0; color: #374151; }
@@ -236,6 +249,7 @@ body.popup-mode .sponsor-slot { padding: 6px 8px 8px; }
 .document-paper .doc-sign { display: flex; justify-content: space-between; margin-top: 48px; color: #6b7280; }
 
 @media print {
+  .doc-watermark { position: fixed; }
   body, body.popup-mode { width: auto; max-height: none; overflow: visible; padding: 0; background: #fff; }
   .topbar, .tabs, .sponsor-slot, .ft-toast, .modal-overlay,
   #ledger-form, #ledger-filter, #doc-form-card, .btn { display: none !important; }
@@ -266,7 +280,7 @@ body.popup-mode .sponsor-slot { padding: 6px 8px 8px; }
     </div>
     <div class="card">
       <h2>2. 推广展示</h2>
-      <p>推广内容由远端静态合约控制，合约支持哈希校验，后续支持 RSA-PSS 签名防篡改。推广内容默认关闭，仅在您主动开启后展示，并可随时一键关闭。广告选品、地域过滤、曝光配额与权重随机均在本地完成。</p>
+      <p>推广内容由远端静态合约控制，合约支持哈希校验，后续支持 RSA-PSS 签名防篡改。推广内容在免费版默认开启且不可关闭；Pro 版可随时关闭。广告选品、地域过滤、曝光配额与权重随机均在本地完成。</p>
     </div>
     <div class="card">
       <h2>3. 推广点击上报</h2>
