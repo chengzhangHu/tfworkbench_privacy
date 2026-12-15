@@ -41,6 +41,10 @@ body {
 }
 .brand strong { display: block; font-size: 15px; line-height: 1.2; }
 .brand small { display: block; opacity: .78; font-size: 11px; }
+.topbar .lang-select {
+  width: auto; max-width: 92px; padding: 5px 6px; border: 0; border-radius: 8px;
+  background: rgba(255,255,255,.92); color: var(--ink); font-size: 11px; cursor: pointer;
+}
 .icon-btn {
   border: 0; background: rgba(255,255,255,.16); color: #fff;
   width: 32px; height: 32px; border-radius: 9px; cursor: pointer; font-size: 16px;
@@ -262,7 +266,7 @@ body.popup-mode .sponsor-slot { padding: 6px 8px 8px; }
     </div>
     <div class="card">
       <h2>2. 推广展示</h2>
-      <p>推广内容由远端静态合约控制，合约支持哈希校验，后续支持 RSA-PSS 签名防篡改。您可以一键关闭全部推广展示。广告选品、地域过滤、曝光配额与权重随机均在本地完成。</p>
+      <p>推广内容由远端静态合约控制，合约支持哈希校验，后续支持 RSA-PSS 签名防篡改。推广内容默认关闭，仅在您主动开启后展示，并可随时一键关闭。广告选品、地域过滤、曝光配额与权重随机均在本地完成。</p>
     </div>
     <div class="card">
       <h2>3. 推广点击上报</h2>
