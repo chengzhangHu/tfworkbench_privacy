@@ -4,6 +4,7 @@ on:
   push:
     branches: [master]
     paths: ['content/templates/community.json']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -33,9 +34,16 @@ jobs:
           if git diff --quiet content/templates/community.json; then
             echo "no changes"
           else
+            if [ -z "$GH_PAT" ]; then
+              echo "::error::缺少仓库 Secret GH_PAT：受保护的 master 拒绝 github-actions bot 直接推送。"
+              echo "请配置 GH_PAT，并把你的账号加入 Ruleset 的 Bypass list（Always），使 PAT 推送可绕过 PR 要求。"
+              exit 1
+            fi
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add content/templates/community.json
             git commit -m "content: release community templates $(date -u +%Y-%m-%d)"
-            git push
+            git push "https://x-access-token:$GH_PAT@github.com/${{ github.repository }}.git" "HEAD:master"
           fi
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
