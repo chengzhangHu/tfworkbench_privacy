@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "contractVersion": "1.0.2",
+    "sha256": "a3cd63a381f02c97233be3583e60354c8727285a6531e8eee1b828be2f4f9567",
+    "validFrom": 1700000000,
+    "validUntil": 4102444800,
+    "updatedAt": 1700000000,
+    "sign": ""
+  },
+  "globalRule": {
+    "enableSponsor": true,
+    "maxExposurePerDay": 20,
+    "cooldownClickSec": 300,
+    "allowReport": true,
+    "reportMode": "manual-trigger",
+    "showDisclaimer": true
+  },
+  "slots": [
+    {
+      "slotId": "sidebar-bottom-01",
+      "slotName": "侧边栏底部固定位",
+      "maxItem": 1,
+      "mode": "rotate",
+      "fixedAdId": "",
+      "style": "card-mini",
+      "bgColor": "#f8fafc",
+      "borderColor": "#2563eb",
+      "items": [
+        {
+          "adId": "sp-001",
+          "title": "货代工作台",
+          "desc": "自定义物流模板分享社区",
+          "logo": "",
+          "targetUrl": "https://example.com/?ref=ftworkbench",
+          "tag": "合作赞助",
+          "weight": 10,
+          "exposureCapTotal": 5000,
+          "exposureCapDaily": 100,
+          "regionFilter": [],
+          "matchKitId": [
+            "robot-export-v1"
+          ],
+          "whiteListVersion": [],
+          "blackListVersion": [],
+          "validFrom": 1700000000,
+          "validUntil": 4102444800
+        },
+        {
+          "adId": "sp-002",
+          "title": "外贸单证助手",
+          "desc": "跟单单据批量校对工具",
+          "logo": "",
+          "targetUrl": "https://example.org/?ref=ftworkbench",
+          "tag": "合作赞助",
+          "weight": 6,
+          "exposureCapTotal": 3000,
+          "exposureCapDaily": 80,
+          "regionFilter": [],
+          "matchKitId": [
+            "3dprint-export-v1"
+          ],
+          "whiteListVersion": [],
+          "blackListVersion": [],
+          "validFrom": 1700000000,
+          "validUntil": 4102444800
+        }
+      ]
+    }
+  ],
+  "disclaimerText": "赞助内容为第三方合作，不代表本插件立场；第三方服务质量由合作方负责。",
+  "auditLogHint": "所有曝光、点击记录仅本地暂存，仅在你主动确认后才上报"
+}

@@ -23,9 +23,34 @@ if (!Array.isArray(data.templates)) {
 } else if (data.templates.length > 200) {
   errors.push('templates 超过 200 条上限');
 }
+
+// 危险内容审计（注入/脚本/伪协议/动态执行）：命中任一模式直接拒绝，防止不法内容混入。
+// 客户端侧已有三重兜底：字段白名单清洗 + 全量 HTML 转义 + https-only URL；
+// 此处是 CI 首道闸门，让危险内容连合并都进不来。
+const DANGEROUS_PATTERNS = Object.freeze([
+  [/<\s*\/?\s*script/i, 'script 标签'],
+  [/javascript\s*:/i, 'javascript: 伪协议'],
+  [/data\s*:/i, 'data: URI'],
+  [/\bon(click|error|load|mouse\w*|focus|input|change|submit|key\w*|pointer\w*)\s*=/i, '内联事件处理器'],
+  [/\beval\s*\(|new\s+Function\s*\(/i, '动态代码执行'],
+  [/\batob\s*\(|\bbtoa\s*\(/i, '编解码调用'],
+  [/document\s*\.|window\s*\.|globalThis\b/i, '浏览器全局对象访问'],
+  [/fetch\s*\(|XMLHttpRequest\b|import\s*\(|require\s*\(/i, '网络或模块加载调用'],
+  [/chrome[-_]extension|chrome:\/\//i, '扩展内部 URL'],
+  [/\\\$\{/i, '模板字符串插值'],
+  [/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/, '控制字符']
+]);
+
+function auditContent(value, where) {
+  const text = String(value ?? '');
+  for (const [pattern, label] of DANGEROUS_PATTERNS) {
+    if (pattern.test(text)) errors.push(`${where} 含危险内容（${label}），已拒绝`);
+  }
+}
+
 const ids = new Set();
 (data.templates || []).forEach((template, index) => {
-  const where = `templates[${index}]`;
+  const where = `templates[${index}]${template.id ? `(${template.id})` : ''}`;
   if (!template.id || typeof template.id !== 'string' || template.id.length > 80) errors.push(`${where}.id 缺失或超 80 字`);
   if (ids.has(template.id)) errors.push(`${where}.id 重复：${template.id}`);
   ids.add(template.id);
@@ -35,6 +60,9 @@ const ids = new Set();
     if (template[field] !== undefined && String(template[field]).length > 40) errors.push(`${where}.${field} 超 40 字`);
   }
   if (template.url !== undefined && !/^https:\/\/.+/.test(String(template.url))) errors.push(`${where}.url 必须为 https 链接`);
+  for (const field of ['name', 'client', 'product', 'currency', 'status', 'note', 'url']) {
+    auditContent(template[field], `${where}.${field}`);
+  }
 });
 
 const categoryIds = new Set();
@@ -47,6 +75,9 @@ const categoryIds = new Set();
   if (!Array.isArray(category.keywords) || category.keywords.length === 0 || category.keywords.length > 6) {
     errors.push(`${where}.keywords 需要 1-6 个关键字`);
   }
+  auditContent(category.id, `${where}.id`);
+  auditContent(category.name, `${where}.name`);
+  for (const keyword of category.keywords || []) auditContent(keyword, `${where}.keywords`);
 });
 
 if (errors.length > 0) {
