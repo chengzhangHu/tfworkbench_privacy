@@ -1,0 +1,38 @@
+name: Promote trial templates
+
+on:
+  schedule:
+    # 每周一 02:23 UTC（北京 10:23）：试用满 14 天自动转正
+    - cron: '23 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: promote-community
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Promote expired trials
+        run: node scripts/promote-community.mjs content/templates/community.json 14
+      - name: Bump version
+        run: node scripts/bump-community-version.mjs content/templates/community.json
+      - name: Commit if changed
+        run: |
+          if git diff --quiet content/templates/community.json; then
+            echo "no changes"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add content/templates/community.json
+            git commit -m "content: promote trial templates $(date -u +%Y-%m-%d)"
+            git push
+          fi

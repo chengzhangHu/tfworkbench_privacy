@@ -1,0 +1,38 @@
+name: Validate community templates
+
+on:
+  pull_request:
+    paths: ['content/templates/community.json']
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate
+        run: node scripts/validate-community.mjs content/templates/community.json
+      - name: Auto-merge rules
+        run: node scripts/check-pr.mjs "origin/${{ github.base_ref }}" "${{ github.event.pull_request.head.sha }}" content/templates/community.json
+      - name: Comment on failure
+        if: failure()
+        run: gh pr comment "$PR_NUMBER" --body "校验或自动合并规则未通过，请查看本次 Actions 运行日志中的具体原因，修正后重新提交即可。"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+      - name: Enable auto-merge & label trial
+        if: success()
+        run: |
+          gh pr merge "$PR_NUMBER" --auto --squash
+          gh pr label "$PR_NUMBER" trial
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}

@@ -1,0 +1,117 @@
+{
+  "format": "ftwb-community",
+  "version": "2026.12",
+  "generatedAt": "2026-12-17T00:00:00.000Z",
+  "templates": [
+    {
+      "id": "community-customs",
+      "name": "报关单草稿",
+      "client": "",
+      "product": "",
+      "currency": "USD",
+      "status": "待报关",
+      "note": "报关单草稿｜商品编码/申报要素/监管条件/成交方式/运费保费/原产地",
+      "community": true,
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "community-marking",
+      "name": "唛头模板",
+      "client": "",
+      "product": "",
+      "currency": "USD",
+      "status": "待发货",
+      "note": "唛头｜收货人/目的港/件号/毛净重/箱号/原产国/防潮易碎标识",
+      "community": true,
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "community-quote",
+      "name": "报价跟进单",
+      "client": "",
+      "product": "",
+      "currency": "USD",
+      "status": "待报价",
+      "note": "报价跟进｜品名规格/数量分段价/贸易条款(FOB-CIF)/付款方式(TT-LC)/交期/有效期/竞品对比",
+      "community": true,
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "community-po",
+      "name": "采购订单确认",
+      "client": "",
+      "product": "",
+      "currency": "USD",
+      "status": "待确认",
+      "note": "PO 确认｜订单号/品名数量/单价金额/贸易条款/付款节点/交期承诺/验货安排",
+      "community": true,
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "community-sample",
+      "name": "样品单跟进",
+      "client": "",
+      "product": "",
+      "currency": "USD",
+      "status": "样品制作",
+      "note": "样品单｜样品编号/数量/运费承担/快递单号/寄出日期/客户确认时限/反馈要点",
+      "community": true,
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "community-booking",
+      "name": "订舱托书确认",
+      "client": "",
+      "product": "",
+      "currency": "USD",
+      "status": "待订舱",
+      "note": "托书确认｜船期/起运港-目的港/柜型柜量/截关截补时间/拖车行/报关行/运费确认",
+      "community": true,
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "community-bl",
+      "name": "提单确认件",
+      "client": "",
+      "product": "",
+      "currency": "USD",
+      "status": "待确认提单",
+      "note": "提单确认｜SHPR-CONSSEE/通知人/品名毛净重/件数体积/正本份数/电放或正本/改单截止",
+      "community": true,
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "community-co",
+      "name": "产地证申领",
+      "client": "",
+      "product": "",
+      "currency": "USD",
+      "status": "待办产地证",
+      "note": "产地证｜证书类型(CO-FormE-FormA)/发票号/HS编码/唛头/签证机构/领取时间/加签要求",
+      "community": true,
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "community-payment",
+      "name": "收款与信用证跟进",
+      "client": "",
+      "product": "",
+      "currency": "USD",
+      "status": "待收款",
+      "note": "收款跟进｜付款方式(TT-LC-DP)/应到日期/水单核对/银行费用承担/LC不符点清单/催款话术记录",
+      "community": true,
+      "updatedAt": "2026-12-17"
+    },
+    {
+      "id": "community-claim",
+      "name": "售后索赔记录",
+      "client": "",
+      "product": "",
+      "currency": "USD",
+      "status": "售后处理",
+      "note": "索赔记录｜问题类型(质量-短装-破损)/涉及批次/客户举证照片/责任判定/赔付方案(补货-退款-折扣)/后续预防",
+      "community": true,
+      "updatedAt": "2026-12-17"
+    }
+  ]
+}
