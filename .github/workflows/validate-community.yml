@@ -37,7 +37,8 @@ jobs:
             exit 1
           fi
           gh pr merge "$PR_NUMBER" --auto --squash 2>&1 | tee /tmp/gh-merge.log
-          gh pr label "$PR_NUMBER" trial 2>&1 | tee -a /tmp/gh-merge.log
+          gh label create trial --color F9A825 --description "试用隔离：观察 14 天后转正" 2>&1 | tee -a /tmp/gh-merge.log || true
+          gh pr edit "$PR_NUMBER" --add-label trial 2>&1 | tee -a /tmp/gh-merge.log
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
