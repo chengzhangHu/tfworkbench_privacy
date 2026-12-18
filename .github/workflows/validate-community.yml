@@ -31,8 +31,14 @@ jobs:
       - name: Enable auto-merge & label trial
         if: success()
         run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::缺少仓库 Secret GH_PAT（PAT，repo 内容读写+PR 读写）。"
+            echo "原因：GITHUB_TOKEN 无 contents:write 无法启用自动合并；且即便放开，机器人合并产生的 push 不会触发 deploy/release 工作流。"
+            echo "配置：Settings → Secrets and variables → Actions → New repository secret → Name=GH_PAT"
+            exit 1
+          fi
           gh pr merge "$PR_NUMBER" --auto --squash
           gh pr label "$PR_NUMBER" trial
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
