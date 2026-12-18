@@ -27,6 +27,7 @@ jobs:
         run: node scripts/bump-community-version.mjs content/templates/community.json
       - name: Commit if changed
         run: |
+          set -o pipefail
           if git diff --quiet content/templates/community.json; then
             echo "no changes"
           else
