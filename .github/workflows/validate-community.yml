@@ -1,0 +1,52 @@
+name: Validate community templates
+
+on:
+  pull_request:
+    paths: ['content/templates/community.json']
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate
+        run: node scripts/validate-community.mjs content/templates/community.json
+      - name: Auto-merge rules
+        run: node scripts/check-pr.mjs "origin/${{ github.base_ref }}" "${{ github.event.pull_request.head.sha }}" content/templates/community.json
+      - name: Comment on failure
+        if: failure()
+        run: gh pr comment "$PR_NUMBER" --body "校验或自动合并规则未通过，请查看本次 Actions 运行日志中的具体原因，修正后重新提交即可。"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+      - name: Enable auto-merge & label trial
+        if: success()
+        run: |
+          set -o pipefail
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::缺少仓库 Secret GH_PAT（PAT，repo 内容读写+PR 读写）。"
+            exit 1
+          fi
+          gh pr merge "$PR_NUMBER" --auto --squash 2>&1 | tee /tmp/gh-merge.log
+          gh label create trial --color F9A825 --description "试用隔离：观察 14 天后转正" 2>&1 | tee -a /tmp/gh-merge.log || true
+          gh pr edit "$PR_NUMBER" --add-label trial 2>&1 | tee -a /tmp/gh-merge.log
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+      - name: Surface gh errors as annotations
+        if: failure()
+        run: |
+          if [ -f /tmp/gh-merge.log ] && [ -s /tmp/gh-merge.log ]; then
+            while IFS= read -r line; do
+              [ -n "$line" ] && echo "::error::${line:0:500}"
+            done < /tmp/gh-merge.log
+          fi

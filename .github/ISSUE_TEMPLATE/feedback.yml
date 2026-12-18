@@ -1,0 +1,35 @@
+name: 用户反馈 / Feedback
+description: 留言、需求或模板投稿意向（匿名，无需登录也可跟踪链接查看）
+title: '[反馈] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢使用 FT Workbench 贸台。这里收集到的内容将用于改进模板与功能；
+        **请勿填写订单号、客户名称、价格等业务数据**。
+
+  - type: dropdown
+    id: source
+    attributes:
+      label: 反馈来源 / Source
+      options:
+        - 隐私页留言 / Privacy
+        - 模板市场投稿 / Market
+        - 行业模板包 / Industry Kit
+        - 其它 / Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: message
+    attributes:
+      label: 留言内容 / Message
+      placeholder: 描述你的需求、建议或遇到的问题
+    validations:
+      required: true
+
+  - type: input
+    id: contact
+    attributes:
+      label: 联系方式（选填）/ Contact (optional)
+      placeholder: 邮箱或 GitHub 用户名

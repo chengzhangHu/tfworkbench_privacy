@@ -1,0 +1,36 @@
+name: Update holidays content
+
+on:
+  schedule:
+    # 每月 1 日 03:17 UTC（北京时间 11:17，错开整点高峰）
+    - cron: '17 3 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-holidays
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch holidays
+        run: node scripts/fetch-holidays.mjs content/holidays/holidays.json
+      - name: Commit if changed
+        run: |
+          if git diff --quiet content/holidays/holidays.json; then
+            echo "no changes"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add content/holidays/holidays.json
+            git commit -m "content: auto update holidays ($(date -u +%Y-%m-%d))"
+            git push
+          fi
