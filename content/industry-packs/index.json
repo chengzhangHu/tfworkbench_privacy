@@ -1,0 +1,5 @@
+[
+  { "kitId": "general-export-v1", "path": "general-export-v1.json", "version": "1.0.0" },
+  { "kitId": "robot-export-v1", "path": "robot-export-v1.json", "version": "1.0.0" },
+  { "kitId": "3dprint-export-v1", "path": "3dprint-export-v1.json", "version": "1.0.0" }
+]

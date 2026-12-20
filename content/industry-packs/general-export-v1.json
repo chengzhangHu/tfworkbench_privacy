@@ -1,0 +1,97 @@
+{
+  "$schema": "https://ftworkbench.com/schema/kit-v1.json",
+  "kitId": "general-export-v1",
+  "name": "通用外贸出口",
+  "tag": "通用/HS/关税/货代",
+  "version": "1.0.0",
+  "minBaseVersion": "1.0.0",
+  "description": "通用外贸跟单的 HS、关税、汇率与货代查询入口，以及基础台账字段。",
+  "author": "official",
+  "updateNotes": "Phase1 通用基础包",
+  "builtin": true,
+  "templates": [
+    {
+      "templateId": "general-hs",
+      "name": "HS 编码查询入口",
+      "urlTemplate": "https://www.customs.gov.cn/",
+      "desc": "跳转海关官网自行核对商品编码；本工具不自动判定 HS。",
+      "params": [{ "key": "keyword", "label": "品名关键词" }],
+      "group": "HS 归类"
+    },
+    {
+      "templateId": "general-tariff",
+      "name": "关税查询入口",
+      "urlTemplate": "https://www.mofcom.gov.cn/",
+      "desc": "跳转商务部官网查询关税与贸易措施；判定以官方裁定为准。",
+      "params": [{ "key": "keyword", "label": "目的国或商品名称" }],
+      "group": "关税"
+    },
+    {
+      "templateId": "general-fx",
+      "name": "汇率速查",
+      "urlTemplate": "https://www.bing.com/search?q={{keyword}}",
+      "desc": "打开搜索页自行核对实时汇率，台账汇率建议手动录入。",
+      "params": [{ "key": "keyword", "label": "货币对，例如 USD/CNY" }],
+      "group": "汇率"
+    },
+    {
+      "templateId": "general-freight",
+      "name": "货代询价",
+      "urlTemplate": "https://www.bing.com/search?q={{keyword}}",
+      "desc": "打开搜索页自行查找货代与服务信息。",
+      "params": [{ "key": "keyword", "label": "目的港或货代关键词" }],
+      "group": "物流"
+    }
+  ],
+  "extraSchema": [
+    { "fieldKey": "incoterm", "label": "贸易条款", "type": "text", "placeholder": "FOB / CIF", "required": false },
+    { "fieldKey": "originCountry", "label": "原产国", "type": "text", "placeholder": "例如：CN", "required": false },
+    { "fieldKey": "paymentTerm", "label": "付款方式", "type": "select", "options": [
+      { "value": "T/T", "label": "T/T" },
+      { "value": "L/C", "label": "L/C" },
+      { "value": "O/A", "label": "O/A" },
+      { "value": "其他", "label": "其他" }
+    ], "required": false }
+  ],
+  "formPlaceholders": {
+    "lf-client": "例如：通用外贸订单 / 客户编号",
+    "lf-product": "例如：消费电子 / 服装 / 家居用品",
+    "lf-note": "例如：目的港、付款方式、认证要求",
+    "doc-seller": "例如：外贸公司名称",
+    "doc-terms": "FOB / CIF / EXW",
+    "tf-name": "例如：通用外贸订单",
+    "tf-product": "例如：消费电子 / 家居用品",
+    "hs-input": "输入编码或品名，例如 6109 / T恤",
+    "hs-new-name": "例如：棉制T恤",
+    "hs-new-chapter": "例如：第61章 针织服装"
+  },
+  "formCopy": {
+    "texts": {
+      "doc-hint": "通用外贸单据请核对品名、HS 编码与贸易条款",
+      "doc-note-default": "备注：目的港、付款方式与认证要求请按实际订单填写。",
+      "hs-hint": "内置常用离线词库；可导入自己的 HS JSON 词库，查询不联网"
+    },
+    "demoRecords": [
+      { "client": "DEMO-20261215", "product": "棉制针织T恤", "amount": "12800" },
+      { "client": "DEMO-PI-002", "product": "不锈钢厨房器具", "amount": "5600" }
+    ]
+  },
+  "riskTips": {
+    "globalNotice": "通用查询入口仅用于跳转核对；HS、关税与认证均以官方裁定为准。",
+    "onceAlert": "启用通用外贸包：本包只提供查询入口与跟单字段，不自动判定 HS、关税或认证要求。",
+    "disclaimer": "行业模板包内容为查询入口与跟单字段参考，不构成法律、报关或认证意见。"
+  },
+  "adRule": {
+    "matchKitId": ["general-export-v1"],
+    "sponsorSlotFilter": "sidebar-bottom-01"
+  },
+  "knowledgeChangelog": [
+    { "item": "HS 查询入口", "source": "海关总署官网", "verifiedAt": "2026-12-01" },
+    { "item": "关税查询入口", "source": "商务部官网", "verifiedAt": "2026-12-01" }
+  ],
+  "ext": {
+    "slotRequire": [],
+    "sharedPool": { "originKitId": null, "reviewStatus": null },
+    "reserved": {}
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://ftworkbench.com/schema/package-v1.json",
+  "kitId": "3dprint-export-v1",
+  "name": "3D 打印出口",
+  "tag": "增材制造/耗材/小包货代",
+  "version": "1.0.0",
+  "minBaseVersion": "1.0.0",
+  "description": "3D 打印设备、耗材与增材制造服务出口常用查询入口、台账字段与风险提示。",
+  "author": "FT Workbench",
+  "updateNotes": "首批内置包：跳转模板、扩展字段与免责提示",
+  "builtin": true,
+  "templates": [
+    {
+      "templateId": "3dp-hs",
+      "name": "3D 打印机 HS 归类查询",
+      "urlTemplate": "https://www.customs.gov.cn/",
+      "desc": "跳转海关官网自行核对设备与耗材编码；本工具不自动判定 HS。",
+      "params": [{ "key": "keyword", "label": "设备或耗材名称" }],
+      "group": "HS 归类"
+    },
+    {
+      "templateId": "3dp-patent",
+      "name": "增材制造专利检索",
+      "urlTemplate": "https://www.bing.com/search?q={{keyword}}",
+      "desc": "打开搜索页自行检索目标市场专利与技术资料。",
+      "params": [{ "key": "keyword", "label": "技术或型号关键词" }],
+      "group": "官方查询"
+    },
+    {
+      "templateId": "3dp-export",
+      "name": "3D 打印出口管制提示查询",
+      "urlTemplate": "https://www.bis.doc.gov/",
+      "desc": "跳转官方页面自查设备及材料出口管制要求。",
+      "params": [{ "key": "keyword", "label": "设备或材料名称" }],
+      "group": "出口管制"
+    },
+    {
+      "templateId": "3dp-freight",
+      "name": "小包与耗材货代询价",
+      "urlTemplate": "https://www.bing.com/search?q={{keyword}}",
+      "desc": "打开搜索页自行查找耗材小包与设备货代。",
+      "params": [{ "key": "keyword", "label": "目的国或货代关键词" }],
+      "group": "物流"
+    }
+  ],
+  "extraSchema": [
+    {
+      "fieldKey": "process",
+      "label": "工艺类型",
+      "type": "select",
+      "options": [
+        { "value": "FDM", "label": "FDM" },
+        { "value": "SLA", "label": "SLA" },
+        { "value": "SLS", "label": "SLS" },
+        { "value": "金属增材", "label": "金属增材" }
+      ],
+      "required": false
+    },
+    {
+      "fieldKey": "material",
+      "label": "耗材材质",
+      "type": "text",
+      "placeholder": "PLA / ABS / 树脂 / 金属粉末",
+      "required": false
+    },
+    {
+      "fieldKey": "patentChecked",
+      "label": "是否已自查专利",
+      "type": "checkbox",
+      "required": false,
+      "tip": "仅作跟单备注，不构成侵权判断。"
+    },
+    {
+      "fieldKey": "exportControlChecked",
+      "label": "是否已自查出口管制",
+      "type": "checkbox",
+      "required": false
+    }
+  ],
+  "formPlaceholders": {
+    "lf-client": "例如：3D 打印机订单 / 客户编号",
+    "lf-product": "例如：FDM 打印机 / 树脂耗材 / 金属粉末",
+    "lf-note": "例如：工艺、材料、专利自查结果",
+    "doc-seller": "例如：增材制造设备出口商",
+    "doc-terms": "FOB / CIF / DDP",
+    "tf-name": "例如：3D 打印机订单",
+    "tf-product": "例如：FDM 打印机 / 树脂耗材",
+    "hs-input": "输入编码或品名，例如 8485 / 3D 打印机",
+    "hs-new-name": "例如：FDM 打印机",
+    "hs-new-chapter": "例如：第84章 机械器具"
+  },
+  "formCopy": {
+    "texts": {
+      "doc-hint": "3D 打印设备与耗材单据请核对工艺、材料与认证要求",
+      "doc-note-default": "备注：工艺、耗材材质与专利自查结果请按实际订单填写。",
+      "hs-hint": "3D 打印设备与耗材 HS 编码请以海关官方结果为准。"
+    },
+    "demoRecords": [
+      { "client": "3DP-DEMO-001", "product": "FDM 3D 打印机", "amount": "12800", "note": "示例数据：3D 打印设备订单，可单独删除或一键清空" },
+      { "client": "3DP-DEMO-002", "product": "树脂耗材", "amount": "5600", "note": "示例数据：耗材订单，可单独删除或一键清空" }
+    ]
+  },
+  "riskTips": {
+    "globalNotice": "3D 打印设备与材料可能涉及专利、出口管制与认证要求；本工具仅提供查询跳转，不替代官方审核。",
+    "onceAlert": "启用 3D 打印行业模板包：本包只提供查询入口与跟单字段，不自动判定 HS、专利风险或出口管制；请以官方机构裁定为准。",
+    "disclaimer": "行业模板包内容为查询入口与跟单字段参考，不构成法律、报关或认证意见。"
+  },
+  "adRule": {
+    "matchKitId": ["3dprint-export-v1"],
+    "sponsorSlotFilter": "sidebar-bottom-01"
+  },
+  "knowledgeChangelog": [
+    { "item": "3D 打印 HS 查询入口", "source": "海关总署官网", "verifiedAt": "2026-12-01" },
+    { "item": "出口管制自查入口", "source": "BIS 官方页面", "verifiedAt": "2026-12-01" }
+  ],
+  "ext": {
+    "slotRequire": [],
+    "sharedPool": { "originKitId": null, "reviewStatus": null },
+    "reserved": {}
+  }
+}

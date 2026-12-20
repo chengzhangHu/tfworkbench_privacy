@@ -1,0 +1,143 @@
+{
+  "format": "ftwb-holidays",
+  "version": "2026.12",
+  "generatedAt": "2026-12-20T06:10:32.264Z",
+  "regions": {
+    "Asia/Shanghai": [
+      {
+        "id": "cn-2027-newyear",
+        "name": "元旦",
+        "start": "2027-01-01",
+        "end": "2027-01-03"
+      },
+      {
+        "id": "cn-2027-spring",
+        "name": "春节",
+        "start": "2027-02-05",
+        "end": "2027-02-11"
+      },
+      {
+        "id": "cn-2027-qingming",
+        "name": "清明节",
+        "start": "2027-04-04",
+        "end": "2027-04-06"
+      },
+      {
+        "id": "cn-2027-labour",
+        "name": "劳动节",
+        "start": "2027-05-01",
+        "end": "2027-05-05"
+      },
+      {
+        "id": "cn-2027-dragon",
+        "name": "端午节",
+        "start": "2027-06-09",
+        "end": "2027-06-11"
+      },
+      {
+        "id": "cn-2027-midautumn",
+        "name": "中秋节",
+        "start": "2027-09-14",
+        "end": "2027-09-16"
+      },
+      {
+        "id": "cn-2027-national",
+        "name": "国庆节",
+        "start": "2027-10-01",
+        "end": "2027-10-07"
+      }
+    ],
+    "Europe/London": [
+      {
+        "id": "uk-2026-christmas",
+        "name": "圣诞节",
+        "start": "2026-12-25",
+        "end": "2026-12-28"
+      },
+      {
+        "id": "uk-2027-newyear",
+        "name": "元旦",
+        "start": "2027-01-01"
+      },
+      {
+        "id": "uk-2027-goodfriday",
+        "name": "耶稣受难日",
+        "start": "2027-03-26"
+      },
+      {
+        "id": "uk-2027-eastermonday",
+        "name": "复活节星期一",
+        "start": "2027-03-29"
+      },
+      {
+        "id": "uk-2027-earlymay",
+        "name": "五月初公假",
+        "start": "2027-05-03"
+      },
+      {
+        "id": "uk-2027-spring",
+        "name": "春季公假",
+        "start": "2027-05-31"
+      },
+      {
+        "id": "uk-2027-summer",
+        "name": "夏季公假",
+        "start": "2027-08-30"
+      },
+      {
+        "id": "uk-2027-christmas",
+        "name": "圣诞节",
+        "start": "2027-12-25",
+        "end": "2027-12-28"
+      }
+    ],
+    "America/Los_Angeles": [
+      {
+        "id": "us-2026-christmas",
+        "name": "圣诞节",
+        "start": "2026-12-25"
+      },
+      {
+        "id": "us-2027-newyear",
+        "name": "元旦",
+        "start": "2027-01-01"
+      },
+      {
+        "id": "us-2027-mlk",
+        "name": "马丁·路德·金纪念日",
+        "start": "2027-01-18"
+      },
+      {
+        "id": "us-2027-presidents",
+        "name": "总统日",
+        "start": "2027-02-15"
+      },
+      {
+        "id": "us-2027-memorial",
+        "name": "阵亡将士纪念日",
+        "start": "2027-05-31"
+      },
+      {
+        "id": "us-2027-independence",
+        "name": "独立日",
+        "start": "2027-07-04"
+      },
+      {
+        "id": "us-2027-labor",
+        "name": "劳动节",
+        "start": "2027-09-06"
+      },
+      {
+        "id": "us-2027-thanksgiving",
+        "name": "感恩节",
+        "start": "2027-11-25"
+      },
+      {
+        "id": "us-2027-christmas",
+        "name": "圣诞节",
+        "start": "2027-12-24",
+        "end": "2027-12-25"
+      }
+    ]
+  }
+}

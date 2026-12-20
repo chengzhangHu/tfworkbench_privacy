@@ -1,0 +1,140 @@
+{
+  "$schema": "https://ftworkbench.com/schema/package-v1.json",
+  "kitId": "robot-export-v1",
+  "name": "工业机器人出口",
+  "tag": "机器人/伺服/模组/控制柜",
+  "version": "1.0.0",
+  "minBaseVersion": "1.0.0",
+  "description": "工业机器人、伺服模组、控制柜出口常用查询入口、台账字段与风险提示。",
+  "author": "FT Workbench",
+  "updateNotes": "首批内置包：跳转模板、扩展字段与免责提示",
+  "builtin": true,
+  "templates": [
+    {
+      "templateId": "robot-hs",
+      "name": "工业机器人 HS 归类查询",
+      "urlTemplate": "https://www.customs.gov.cn/",
+      "desc": "跳转海关官网自行核对商品编码；本工具不自动判定 HS。",
+      "params": [{ "key": "keyword", "label": "设备名称" }],
+      "group": "HS 归类"
+    },
+    {
+      "templateId": "robot-dualuse",
+      "name": "两用物项出口许可查询",
+      "urlTemplate": "https://www.mofcom.gov.cn/",
+      "desc": "跳转商务部官网查询两用物项与技术出口许可要求；判定以官方裁定为准。",
+      "params": [{ "key": "keyword", "label": "设备或器件名称" }],
+      "group": "出口管制"
+    },
+    {
+      "templateId": "robot-eecn",
+      "name": "ECCN 编码自查入口",
+      "urlTemplate": "https://www.bis.doc.gov/",
+      "desc": "跳转美国 BIS 官方页面查询 ECCN；本工具不提供归类结论。",
+      "params": [{ "key": "keyword", "label": "器件名称" }],
+      "group": "出口管制"
+    },
+    {
+      "templateId": "robot-ce",
+      "name": "CE 机械指令查询",
+      "urlTemplate": "https://ec.europa.eu/",
+      "desc": "跳转欧盟官网查询机械指令与认证要求。",
+      "params": [{ "key": "keyword", "label": "产品名称" }],
+      "group": "认证合规"
+    },
+    {
+      "templateId": "robot-freight",
+      "name": "大件设备货代询价",
+      "urlTemplate": "https://www.bing.com/search?q={{keyword}}",
+      "desc": "打开搜索页自行查找设备货代与木箱熏蒸服务。",
+      "params": [{ "key": "keyword", "label": "目的港或货代关键词" }],
+      "group": "物流"
+    }
+  ],
+  "extraSchema": [
+    {
+      "fieldKey": "deviceType",
+      "label": "设备类型",
+      "type": "select",
+      "options": [
+        { "value": "协作机器人", "label": "协作机器人" },
+        { "value": "六轴机器人", "label": "六轴机器人" },
+        { "value": "SCARA", "label": "SCARA" },
+        { "value": "伺服模组", "label": "伺服模组" },
+        { "value": "控制器", "label": "控制器" }
+      ],
+      "required": false,
+      "tip": "按实际出口设备选择，不用于自动归类。"
+    },
+    {
+      "fieldKey": "dualUse",
+      "label": "是否涉及两用物项",
+      "type": "checkbox",
+      "required": false,
+      "tip": "仅作跟单备注，需以官方裁定为准。"
+    },
+    {
+      "fieldKey": "eccn",
+      "label": "ECCN 编号",
+      "type": "text",
+      "placeholder": "例如：EAR99",
+      "required": false,
+      "tip": "由用户自行查询填写，本工具不自动判定。"
+    },
+    {
+      "fieldKey": "fumigation",
+      "label": "是否需要熏蒸木箱",
+      "type": "checkbox",
+      "required": false
+    },
+    {
+      "fieldKey": "certifications",
+      "label": "认证清单",
+      "type": "text",
+      "placeholder": "CE MD / UL / ATEX",
+      "required": false
+    }
+  ],
+  "formPlaceholders": {
+    "lf-client": "例如：机器人整机订单 / 客户编号",
+    "lf-product": "例如：六轴机器人 / 伺服模组 / 控制柜",
+    "lf-note": "例如：目的国、ECCN 自查结果、认证要求",
+    "doc-no": "PI-ROBOT-2026-001",
+    "doc-seller": "例如：自动化设备出口商",
+    "doc-terms": "FOB / CIF / DAP",
+    "tf-name": "例如：六轴机器人订单",
+    "tf-product": "例如：六轴机器人 / 控制柜",
+    "hs-input": "输入编码或品名，例如 8479 / 机器人",
+    "hs-new-name": "例如：六轴机器人",
+    "hs-new-chapter": "例如：第84章 机械器具"
+  },
+  "formCopy": {
+    "texts": {
+      "doc-hint": "机器人/自动化设备单据请核对两用物项、ECCN 与认证要求",
+      "doc-note-default": "备注：目的国、ECCN 自查结果、认证要求以官方裁定为准。",
+      "hs-hint": "机器人设备与模组常用 HS/ECCN 请以海关与 BIS 官方结果为准。"
+    },
+    "demoRecords": [
+      { "client": "ROBOT-DEMO-001", "product": "六轴机器人", "amount": "12800", "note": "示例数据：机器人整机订单，可单独删除或一键清空" },
+      { "client": "ROBOT-DEMO-002", "product": "伺服模组", "amount": "5600", "note": "示例数据：自动化设备配件，可单独删除或一键清空" }
+    ]
+  },
+  "riskTips": {
+    "globalNotice": "机器人及自动化设备可能涉及两用物项与出口管制；本工具仅提供官方查询入口，不构成审单结论，请以官方裁定为准。",
+    "onceAlert": "启用机器人行业模板包：本包只提供官方查询入口与跟单字段，不会自动判定 ECCN、两用物项或认证要求；请以商务部、海关及目标市场监管机构裁定为准。",
+    "disclaimer": "行业模板包内容为查询入口与跟单字段参考，不构成法律、报关或认证意见。"
+  },
+  "adRule": {
+    "matchKitId": ["robot-export-v1"],
+    "sponsorSlotFilter": "sidebar-bottom-01"
+  },
+  "knowledgeChangelog": [
+    { "item": "两用物项查询入口", "source": "商务部官网", "verifiedAt": "2026-12-01" },
+    { "item": "ECCN 自查入口", "source": "BIS 官方页面", "verifiedAt": "2026-12-01" }
+  ],
+  "ext": {
+    "slotRequire": [],
+    "sharedPool": { "originKitId": null, "reviewStatus": null },
+    "reserved": {}
+  }
+}
